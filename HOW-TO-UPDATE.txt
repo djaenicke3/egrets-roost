@@ -5,6 +5,9 @@ The whole website is two things:
   index.html   the page (all the words)
   images/      the photos
 
+(There is also a small file called CNAME. It tells the web host that the
+site lives at egretsroostsunsetbeach.com. Leave it alone.)
+
 -------------------------------------------
 CHANGING A PHOTO (the easy way)
 -------------------------------------------
