@@ -1,7 +1,7 @@
 EGRETS ROOST WEBSITE: HOW TO UPDATE IT
 ======================================
 
-The whole website is two things:
+The website is mostly two things:
   index.html   the page (all the words)
   images/      the photos
 
@@ -74,8 +74,27 @@ Search for them and type over them.
 "What's Included" and "Amenities" lists: each line is a <li> ... </li>.
 Copy a line to add one, delete a line to remove one.
 
-Availability calendar: the calendar near the bottom comes from
-availcalendar.com. Update your bookings there, the same as before, and
-the website shows them automatically. Nothing to change in index.html.
+Availability calendar: see the next section.
+
+-------------------------------------------
+UPDATING THE AVAILABILITY CALENDAR
+-------------------------------------------
+Go to egretsroostsunsetbeach.com/admin (or use the "Owner sign-in" link
+at the very bottom of the website) and sign in.
+
+ - Green days are available. Pink days are booked.
+ - Tap a day to switch it, or enter an arrival and departure date and
+   press "Mark as booked".
+ - Press "Save changes". The website shows the change a minute or two
+   later.
+
+The password can be changed on that page, under "Password and access
+token" at the bottom.
+
+How it works: the calendar is the file availability.json. The admin
+page saves it using a GitHub access token, which is stored in the file
+admin/key.json, locked with the owner's password. Please don't edit or
+delete those two files by hand. If the page ever says the access token
+has expired, it explains how to make a new one.
 
 Each year: search for "2027" and change it to the new year.

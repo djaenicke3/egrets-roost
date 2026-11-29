@@ -24,6 +24,10 @@
     --coral: #b9573d;      /* handwritten notes */
     --line: #dcd4c7;       /* hairlines */
     --sand: #c9a877;       /* small decorative touches only */
+    --free: #d7ecd5;       /* calendar: available (green) */
+    --free-ink: #1d5632;
+    --booked: #f6cdcd;     /* calendar: booked (pink) */
+    --booked-ink: #8c2a2a;
     --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
     --sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
     --hand: "Caveat", "Bradley Hand", cursive;
@@ -275,21 +279,39 @@
   .contact .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; gap: 72px; align-items: center; text-align: left; }
   .contact .eyebrow { color: #f3c9b3; }
   .contact-text p { max-width: 520px; margin: 0 0 40px; font-size: 1.1rem; color: rgba(255,255,255,.92); }
-  /* The calendar comes from availcalendar.com at a fixed small size, so it is enlarged here to be easy to read */
-  .calendar { --zoom: 1.6; background: #fff; color: var(--ink); padding: 26px 28px 20px; border-radius: 4px; text-align: center; box-shadow: 0 18px 40px -16px rgba(0,0,0,.45); }
-  .calendar h3 { font-size: 1.9rem; margin: 0 0 14px; }
-  .cal-frame { width: calc(212px * var(--zoom)); height: calc(251px * var(--zoom)); overflow: hidden; margin: 0 auto; }
-  .cal-frame iframe { display: block; border: 0; transform: scale(var(--zoom)); transform-origin: 0 0; }
-  .calendar p { margin: 10px 0 0; font-size: .95rem; color: var(--ink-soft); }
+  .calendar { width: 400px; max-width: 100%; background: #fff; color: var(--ink); padding: 26px 26px 20px; border-radius: 4px; text-align: center; box-shadow: 0 18px 40px -16px rgba(0,0,0,.45); }
+  .calendar h3 { font-size: 1.9rem; margin: 0 0 10px; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .cal-month { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; }
+  .cal-nav { width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--deep); font-size: 1.7rem; line-height: 1; padding: 0 0 4px; cursor: pointer; }
+  .cal-nav:hover:not(:disabled) { background: var(--linen); }
+  .cal-nav:disabled { opacity: .3; cursor: default; }
+  .cal-grid { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
+  .cal-grid th { font-size: .8rem; font-weight: 600; color: var(--ink-soft); padding: 6px 0; }
+  .cal-grid abbr { text-decoration: none; }
+  .cal-grid td { height: 44px; font-size: 1.05rem; font-weight: 600; border-radius: 4px; }
+  .cal-grid td.open { background: var(--free); color: var(--free-ink); }
+  .cal-grid td.taken { background: var(--booked); color: var(--booked-ink); font-weight: 400; text-decoration: line-through; }
+  .cal-grid td.past { color: #c3c8cb; font-weight: 400; }
+  .cal-grid td.today { box-shadow: inset 0 0 0 2px var(--sea); }
+  .cal-key { display: flex; justify-content: center; gap: 28px; margin: 14px 0 0; font-size: 1rem; font-weight: 500; color: var(--ink); }
+  .cal-key span { display: flex; align-items: center; gap: 8px; }
+  .cal-key i { width: 22px; height: 22px; border-radius: 4px; }
+  .cal-key .open { background: var(--free); box-shadow: inset 0 0 0 1px #a9d0a6; }
+  .cal-key .taken { background: var(--booked); box-shadow: inset 0 0 0 1px #e3a3a3; }
+  .cal-note { margin: 14px 0 6px; font-size: 1rem; color: var(--ink); }
+  .calendar.failed .cal-head, .calendar.failed .cal-grid, .calendar.failed .cal-key { display: none; }
   @media (max-width: 900px) {
     .contact .wrap { grid-template-columns: 1fr; gap: 56px; text-align: center; justify-items: center; }
     .contact-text p { margin-left: auto; margin-right: auto; }
   }
-  @media (max-width: 420px) { .calendar { --zoom: 1.3; padding: 20px 16px 16px; } }
+  @media (max-width: 420px) { .calendar { padding: 20px 14px 16px; } .cal-grid td { height: 40px; } }
   .contact .email { display: block; margin-top: 28px; font-size: 1.1rem; color: #fff; word-break: break-word; }
   @media (max-width: 760px) { .contact { padding-bottom: 80px; } }
 
   footer { background: var(--deep); color: rgba(255,255,255,.85); border-top: 1px solid rgba(255,255,255,.16); padding: 30px 0 34px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.3rem; }
+  footer a { color: inherit; }
+  footer .owner { display: block; margin-top: 10px; font-family: var(--sans); font-style: normal; font-size: .85rem; opacity: .75; }
   footer .egret { display: block; width: 30px; height: 49px; margin: 0 auto 10px; stroke: #fff; color: #fff; stroke-width: 2.6; --egret-fill: transparent; }
 
   /* Enlarged photo viewer */
@@ -580,19 +602,27 @@
       <a class="btn btn-light" href="mailto:egretsroostsunsetbeachnc@gmail.com?subject=Booking%20Request">Send Us an Email</a>
       <a class="email" href="mailto:egretsroostsunsetbeachnc@gmail.com?subject=Booking%20Request">egretsroostsunsetbeachnc@gmail.com</a>
     </div>
-    <!-- The availability calendar. It is kept up to date at availcalendar.com, not in this file. -->
-    <div class="calendar">
+    <!-- The availability calendar. The dates come from the file availability.json,
+         which the owner updates by signing in at /admin (see HOW-TO-UPDATE.txt). -->
+    <div class="calendar" id="calendar">
       <h3>Availability</h3>
-      <div class="cal-frame">
-        <iframe src="https://www.availcalendar.com/print/25674?mode=5" width="212" height="251" scrolling="no" title="Egrets Roost availability calendar" loading="lazy"></iframe>
+      <div class="cal-head">
+        <button type="button" class="cal-nav" data-step="-1" aria-label="Previous month">&lsaquo;</button>
+        <div class="cal-month" aria-live="polite">&nbsp;</div>
+        <button type="button" class="cal-nav" data-step="1" aria-label="Next month">&rsaquo;</button>
       </div>
-      <p>Use the arrows to see other months.</p>
+      <table class="cal-grid">
+        <thead><tr><th scope="col"><abbr title="Sunday">Su</abbr></th><th scope="col"><abbr title="Monday">Mo</abbr></th><th scope="col"><abbr title="Tuesday">Tu</abbr></th><th scope="col"><abbr title="Wednesday">We</abbr></th><th scope="col"><abbr title="Thursday">Th</abbr></th><th scope="col"><abbr title="Friday">Fr</abbr></th><th scope="col"><abbr title="Saturday">Sa</abbr></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="cal-key"><span><i class="open"></i>Available</span><span><i class="taken"></i>Booked</span></p>
+      <p class="cal-note" hidden>The calendar can't be shown right now. Please email us and we'll tell you which dates are open.</p>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap"><svg class="egret" aria-hidden="true"><use href="#egret"/></svg>Egrets Roost &middot; Sunset Beach, North Carolina</div>
+  <div class="wrap"><svg class="egret" aria-hidden="true"><use href="#egret"/></svg>Egrets Roost &middot; Sunset Beach, North Carolina<a class="owner" href="admin/">Owner sign-in</a></div>
 </footer>
 
 <!-- Enlarged photo viewer: click any photo to see it bigger -->
@@ -617,6 +647,58 @@
     });
   });
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+
+  // Availability calendar: reads availability.json and shows one month at a time.
+  (() => {
+    const box = document.getElementById('calendar');
+    if (!box) return;
+    const title = box.querySelector('.cal-month'), body = box.querySelector('tbody');
+    const [prev, next] = box.querySelectorAll('.cal-nav');
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const pad = n => String(n).padStart(2, '0');
+    const stamp = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+    const now = new Date(), today = stamp(now.getFullYear(), now.getMonth(), now.getDate());
+    const first = now.getFullYear() * 12 + now.getMonth(), last = first + 23;   // this month and the two years after it
+    const taken = new Set();
+    let shown = first;
+
+    function draw() {
+      const y = Math.floor(shown / 12), m = shown % 12;
+      title.textContent = `${MONTHS[m]} ${y}`;
+      prev.disabled = shown <= first;
+      next.disabled = shown >= last;
+      const blanks = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+      let html = '<tr>' + '<td></td>'.repeat(blanks);
+      for (let d = 1; d <= days; d++) {
+        const day = stamp(y, m, d);
+        const kind = day < today ? 'past' : taken.has(day) ? 'taken' : 'open';
+        const label = kind === 'past' ? '' : kind === 'taken' ? ', booked' : ', available';
+        html += `<td class="${kind}${day === today ? ' today' : ''}"><span aria-label="${MONTHS[m]} ${d}${label}">${d}</span></td>`;
+        if ((blanks + d) % 7 === 0 && d < days) html += '</tr><tr>';
+      }
+      body.innerHTML = html + '</tr>';
+    }
+    prev.addEventListener('click', () => { shown--; draw(); });
+    next.addEventListener('click', () => { shown++; draw(); });
+
+    fetch('availability.json?t=' + Date.now())
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(data => {
+        // Each entry runs from the arrival day up to, but not including, the departure day.
+        for (const { from, to } of data.unavailable || []) {
+          for (let t = Date.parse(from + 'T00:00:00Z'); t < Date.parse(to + 'T00:00:00Z'); t += 86400000) taken.add(new Date(t).toISOString().slice(0, 10));
+        }
+        // Open on the first month that still has an available day.
+        for (let i = first; i <= last; i++) {
+          const y = Math.floor(i / 12), m = i % 12, days = new Date(y, m + 1, 0).getDate();
+          let free = false;
+          for (let d = 1; d <= days; d++) { const day = stamp(y, m, d); if (day >= today && !taken.has(day)) { free = true; break; } }
+          if (free) { shown = i; break; }
+        }
+        draw();
+      })
+      .catch(() => { box.classList.add('failed'); box.querySelector('.cal-note').hidden = false; });
+  })();
 </script>
 </body>
 </html>

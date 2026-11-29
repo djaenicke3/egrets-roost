@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner sign-in | Egrets Roost</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fbf9f5; --linen: #f3eee6; --mist: #e4eeef; --ink: #1c2a33; --ink-soft: #505f68;
+    --sea: #2c5d6f; --deep: #1b4352; --deep-hover: #143541; --coral: #b9573d; --line: #dcd4c7;
+    --good: #2f6b4f; --bad: #a33a2a;
+    --free: #d7ecd5; --free-ink: #1d5632; --booked: #f6cdcd; --booked-ink: #8c2a2a;   /* same green and pink as the calendar on the website */
+    --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+    --sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 19px; line-height: 1.6; font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; margin: 0 0 .4em; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3rem); }
+  h2 { font-size: 1.9rem; }
+  h3 { font-size: 1.5rem; font-weight: 600; }
+  p { margin: 0 0 1em; }
+  a { color: var(--sea); }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 560px; }
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+  .brand { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+  main { padding: 48px 0 140px; }
+  .soft { color: var(--ink-soft); }
+
+  /* Buttons and form fields */
+  button { font: inherit; cursor: pointer; }
+  .btn { display: inline-block; background: var(--deep); color: #fff; border: 0; font-weight: 600; font-size: 1.02rem; padding: 14px 28px; border-radius: 999px; }
+  .btn:hover { background: var(--deep-hover); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn-plain { background: #fff; color: var(--deep); box-shadow: inset 0 0 0 1.5px var(--deep); }
+  .btn-plain:hover { background: var(--linen); }
+  .btn-small { padding: 9px 18px; font-size: .95rem; }
+  .link { background: none; border: 0; padding: 0; color: var(--sea); text-decoration: underline; text-underline-offset: 3px; }
+  label { display: block; font-weight: 600; margin: 0 0 6px; }
+  input[type=text], input[type=password], input[type=date] {
+    display: block; width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1.5px solid #b9b1a4; border-radius: 6px; padding: 12px 14px;
+  }
+  input:focus { outline: 2px solid var(--sea); outline-offset: 1px; border-color: var(--sea); }
+  .field { margin-bottom: 20px; }
+  .hint { font-size: .92rem; color: var(--ink-soft); margin: 6px 0 0; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 28px; }
+  .msg { margin: 16px 0 0; padding: 12px 16px; border-radius: 6px; font-weight: 500; }
+  .msg.bad { background: #fbeae6; color: var(--bad); }
+  .msg.good { background: #e6f2ec; color: var(--good); }
+  ol.steps { padding-left: 1.3em; margin: 0 0 1.2em; }
+  ol.steps li { margin-bottom: .5em; }
+
+  /* Calendar editor */
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 28px 0 36px; }
+  .range { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .range-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .periods { list-style: none; margin: 0; padding: 0; }
+  .periods li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .periods li:first-child { border-top: 0; padding-top: 0; }
+  .periods small { display: block; color: var(--ink-soft); font-size: .92rem; }
+  .periods button { white-space: nowrap; flex: none; }
+  .months { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .month { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 16px 14px; }
+  .month h3 { text-align: center; margin-bottom: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .grid .dow { font-size: .8rem; font-weight: 600; color: var(--ink-soft); text-align: center; padding: 4px 0; }
+  .day { height: 42px; border: 0; border-radius: 4px; background: var(--free); color: var(--free-ink); font-size: 1rem; font-weight: 600; padding: 0; }
+  .day:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--sea); }
+  .day.taken { background: var(--booked); color: var(--booked-ink); text-decoration: line-through; }
+  .day.today { box-shadow: inset 0 0 0 2px var(--ink); }
+  .day:disabled { background: none; color: #c3c8cb; font-weight: 400; cursor: default; }
+  .key { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 18px; color: var(--ink-soft); font-size: .98rem; }
+  .key span { display: flex; align-items: center; gap: 8px; }
+  .key { color: var(--ink); font-weight: 500; }
+  .key i { width: 22px; height: 22px; border-radius: 4px; background: var(--free); box-shadow: inset 0 0 0 1px #a9d0a6; }
+  .key i.taken { background: var(--booked); box-shadow: inset 0 0 0 1px #e3a3a3; }
+  .more { text-align: center; margin-top: 28px; }
+  .savebar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -12px rgba(28,42,51,.25); padding: 14px 0; }
+  .savebar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .savebar .state { font-weight: 500; }
+  .savebar .state.dirty { color: var(--coral); }
+  .savebar .state.good { color: var(--good); }
+  .savebar .actions { display: flex; gap: 10px; }
+  details.settings { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 24px; }
+  details.settings summary { cursor: pointer; font-weight: 600; }
+  details.settings .card { margin-top: 20px; }
+  @media (max-width: 760px) {
+    .tools { grid-template-columns: 1fr; }
+    main { padding-top: 32px; }
+    .card { padding: 22px 18px; }
+  }
+  @media (max-width: 420px) { .range { grid-template-columns: 1fr; } .day { height: 40px; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">Egrets Roost</a>
+    <button type="button" class="link" id="signout" hidden>Sign out</button>
+  </div>
+</header>
+
+<main>
+  <!-- Shown while the page works out which screen is needed -->
+  <div class="wrap narrow" id="view-loading"><p class="soft">One moment&hellip;</p></div>
+
+  <!-- A problem that stops the page from starting -->
+  <div class="wrap narrow" id="view-trouble" hidden>
+    <h1>Something went wrong</h1>
+    <p id="trouble-text"></p>
+    <button type="button" class="btn" onclick="location.reload()">Try again</button>
+  </div>
+
+  <!-- ========== SIGN IN ========== -->
+  <div class="wrap narrow" id="view-login" hidden>
+    <h1>Owner sign-in</h1>
+    <p class="soft">Sign in to update the availability calendar.</p>
+    <form class="card" id="login-form">
+      <div class="field"><label for="login-user">Username</label><input type="text" id="login-user" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+      <div class="field"><label for="login-pass">Password</label><input type="password" id="login-pass" autocomplete="current-password" required></div>
+      <button class="btn" type="submit">Sign in</button>
+      <p class="msg bad" id="login-msg" hidden role="alert"></p>
+    </form>
+  </div>
+
+  <!-- ========== FIRST-TIME SETUP (and replacing an expired access token) ========== -->
+  <div class="wrap narrow" id="view-setup" hidden>
+    <h1 id="setup-title">Set up owner sign-in</h1>
+    <p class="soft" id="setup-intro">This is done once. It needs an access token from the GitHub account that holds the website, so this page is allowed to save the calendar.</p>
+    <div class="card" style="margin-bottom:24px">
+      <h3>Get the access token</h3>
+      <ol class="steps">
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub's new token page</a> (sign in to GitHub if asked).</li>
+        <li><strong>Token name:</strong> Egrets Roost calendar.</li>
+        <li><strong>Expiration:</strong> choose the longest option offered.</li>
+        <li><strong>Repository access:</strong> choose &ldquo;Only select repositories&rdquo; and pick <strong>egrets-roost</strong>.</li>
+        <li><strong>Permissions:</strong> under Repository permissions, set <strong>Contents</strong> to &ldquo;Read and write&rdquo;. Leave everything else alone.</li>
+        <li>Press &ldquo;Generate token&rdquo;, copy the token, and paste it below.</li>
+      </ol>
+    </div>
+    <form class="card" id="setup-form">
+      <div class="field" data-first-time><label for="setup-user">Choose a username</label><input type="text" id="setup-user" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+      <div class="field" data-first-time><label for="setup-pass">Choose a password</label><input type="password" id="setup-pass" autocomplete="new-password"><p class="hint">At least 12 characters. A longer password is a safer one.</p></div>
+      <div class="field" data-first-time><label for="setup-pass2">Type the password again</label><input type="password" id="setup-pass2" autocomplete="new-password"></div>
+      <div class="field"><label for="setup-token">GitHub access token</label><input type="password" id="setup-token" autocomplete="off" spellcheck="false" required><p class="hint">It is locked with your password before it is saved. It is never stored in readable form.</p></div>
+      <button class="btn" type="submit" id="setup-go">Finish setup</button>
+      <button class="link" type="button" id="setup-cancel" style="margin-left:18px" hidden>Cancel</button>
+      <p class="msg bad" id="setup-msg" hidden role="alert"></p>
+    </form>
+  </div>
+
+  <!-- ========== THE CALENDAR ========== -->
+  <div class="wrap" id="view-editor" hidden>
+    <h1>Availability calendar</h1>
+    <p class="soft" style="max-width:40em">Tap a day to switch it between available and booked, or mark a whole stay using the arrival and departure dates. Nothing changes on the website until you press <strong>Save changes</strong>.</p>
+
+    <div class="tools">
+      <form class="card" id="range-form">
+        <h3>Mark a stay</h3>
+        <div class="range">
+          <div><label for="range-from">Arrival</label><input type="date" id="range-from" required></div>
+          <div><label for="range-to">Departure</label><input type="date" id="range-to" required></div>
+        </div>
+        <p class="hint">The departure day itself stays open, so the next guests can arrive that day.</p>
+        <div class="range-actions">
+          <button class="btn btn-small" type="submit" data-make="taken">Mark as booked</button>
+          <button class="btn btn-plain btn-small" type="submit" data-make="open">Mark as available</button>
+        </div>
+        <p class="msg bad" id="range-msg" hidden role="alert"></p>
+      </form>
+      <div class="card">
+        <h3>Booked</h3>
+        <ul class="periods" id="periods"></ul>
+      </div>
+    </div>
+
+    <p class="key"><span><i></i>Green: available</span><span><i class="taken"></i>Pink: booked (or closed)</span></p>
+    <div class="months" id="months"></div>
+    <div class="more"><button type="button" class="btn btn-plain" id="more">Show more months</button></div>
+
+    <details class="settings">
+      <summary>Password and access token</summary>
+      <form class="card narrow" id="pass-form">
+        <h3>Change the password</h3>
+        <div class="field"><label for="new-pass">New password</label><input type="password" id="new-pass" autocomplete="new-password" required><p class="hint">At least 12 characters.</p></div>
+        <div class="field"><label for="new-pass2">Type it again</label><input type="password" id="new-pass2" autocomplete="new-password" required></div>
+        <button class="btn btn-small" type="submit">Change password</button>
+        <p class="msg" id="pass-msg" hidden role="alert"></p>
+      </form>
+      <div class="card narrow">
+        <h3>Replace the access token</h3>
+        <p>If GitHub tells you the token is about to expire, make a new one and swap it in here.</p>
+        <button type="button" class="btn btn-plain btn-small" id="replace-token">Replace the access token</button>
+      </div>
+    </details>
+  </div>
+</main>
+
+<div class="savebar" id="savebar" hidden>
+  <div class="wrap">
+    <span class="state" id="save-state" role="status">No changes.</span>
+    <span class="actions">
+      <button type="button" class="btn btn-plain btn-small" id="undo" disabled>Undo changes</button>
+      <button type="button" class="btn" id="save" disabled>Save changes</button>
+    </span>
+  </div>
+</div>
+
+<script>
+// How this page works, in short:
+//  * The calendar is the file availability.json in the website's GitHub repository.
+//  * Saving means writing that file through GitHub, which needs an access token.
+//  * The token is kept in admin/key.json, locked (encrypted) with the owner's
+//    username and password. Signing in simply means unlocking it. The password
+//    itself is never stored anywhere.
+const REPO = 'djaenicke3/egrets-roost', BRANCH = 'main';
+const API = 'https://api.github.com/repos/' + REPO;
+const KEY_FILE = 'admin/key.json', DATA_FILE = 'availability.json';
+const ITERATIONS = 600000;
+const LABEL = new TextEncoder().encode('egrets-roost-admin-v1');
+
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder(), dec = new TextDecoder();
+const toB64 = bytes => { let s = ''; for (const b of new Uint8Array(bytes)) s += String.fromCharCode(b); return btoa(s); };
+const fromB64 = text => Uint8Array.from(atob(text.replace(/\s/g, '')), c => c.charCodeAt(0));
+
+// ---------- screens ----------
+const VIEWS = ['loading', 'trouble', 'login', 'setup', 'editor'];
+function show(view) {
+  for (const v of VIEWS) $('view-' + v).hidden = v !== view;
+  $('savebar').hidden = view !== 'editor';
+  $('signout').hidden = !session;
+  window.scrollTo(0, 0);
+}
+function say(id, text, kind = 'bad') { const el = $(id); el.textContent = text; el.className = 'msg ' + kind; el.hidden = !text; }
+function trouble(text) { $('trouble-text').textContent = text; show('trouble'); }
+async function busy(button, label, work) {
+  const was = button.textContent; button.disabled = true; button.textContent = label;
+  try { return await work(); } finally { button.disabled = false; button.textContent = was; }
+}
+
+// ---------- locking and unlocking the access token ----------
+async function makeKey(username, password, salt, iterations) {
+  const material = await crypto.subtle.importKey('raw', enc.encode(username.trim().toLowerCase() + '\n' + password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, material, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function lock(token, key, salt, iterations) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: LABEL }, key, enc.encode(token));
+  return JSON.stringify({ v: 1, kdf: 'PBKDF2-SHA256', iterations, salt: toB64(salt), iv: toB64(iv), data: toB64(data) }, null, 2) + '\n';
+}
+async function unlock(file, username, password) {
+  const salt = fromB64(file.salt);
+  const key = await makeKey(username, password, salt, file.iterations);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(file.iv), additionalData: LABEL }, key, fromB64(file.data));
+  return { token: dec.decode(plain), key, salt, iterations: file.iterations, username: username.trim().toLowerCase() };
+}
+
+// ---------- talking to GitHub ----------
+class GitHubError extends Error { constructor(status) { super('GitHub ' + status); this.status = status; } }
+async function github(path, { method = 'GET', body, token } = {}) {
+  const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  if (token) headers.Authorization = 'Bearer ' + token;
+  if (body) headers['Content-Type'] = 'application/json';
+  let res;
+  try { res = await fetch(API + path, { method, headers, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }); }
+  catch { throw new GitHubError(0); }
+  let data = null;
+  try { data = await res.json(); } catch {}
+  return { status: res.status, ok: res.ok, data };
+}
+async function readFile(path, token) {
+  const r = await github(`/contents/${path}?ref=${BRANCH}`, { token });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new GitHubError(r.status);
+  return { sha: r.data.sha, text: dec.decode(fromB64(r.data.content)) };
+}
+async function writeFile(path, text, message, token) {
+  for (let attempt = 0; ; attempt++) {
+    const current = await readFile(path, token);
+    const body = { message, content: toB64(enc.encode(text)), branch: BRANCH };
+    if (current) body.sha = current.sha;
+    const r = await github(`/contents/${path}`, { method: 'PUT', body, token });
+    if (r.ok) return;
+    if (r.status === 409 && attempt === 0) continue;   // someone saved at the same moment: read again and retry once
+    throw new GitHubError(r.status);
+  }
+}
+function explain(err) {
+  const s = err && err.status;
+  if (s === 0) return 'Could not reach GitHub. Check the internet connection and try again.';
+  if (s === 401) return 'GitHub did not accept the access token. It may have expired or been typed incorrectly.';
+  if (s === 403 || s === 404) return 'The access token is not allowed to change the website. Check that it was made for the egrets-roost repository with Contents set to "Read and write".';
+  if (s === 429) return 'GitHub is asking us to slow down. Wait a few minutes and try again.';
+  return 'Something went wrong (' + (s || (err && err.message) || 'unknown') + '). Please try again.';
+}
+
+// ---------- starting up ----------
+let session = null;      // { token, key, salt, iterations, username } once signed in
+let editorOpen = false;  // true once the calendar has been loaded for this sign-in
+let keyFile = null;      // the locked token, as read from the website
+
+async function start() {
+  if (!window.isSecureContext || !crypto.subtle) {
+    if (location.protocol === 'http:') { location.replace('https:' + location.href.slice(5)); return; }
+    return trouble('This page needs a secure (https) connection.');
+  }
+  try {
+    // Ask GitHub first, because it is always up to date; fall back to the copy on the website.
+    let text = null;
+    const r = await github(`/contents/${KEY_FILE}?ref=${BRANCH}`).catch(() => null);
+    if (r && r.ok) text = dec.decode(fromB64(r.data.content));
+    else if (!r || r.status !== 404) {
+      const local = await fetch('key.json?t=' + Date.now(), { cache: 'no-store' });
+      if (local.ok) text = await local.text();
+      else if (local.status !== 404) throw new Error('key');
+    }
+    keyFile = text ? JSON.parse(text) : null;
+  } catch {
+    return trouble('The sign-in page could not load. Check the internet connection and try again.');
+  }
+  if (keyFile) { show('login'); $('login-user').focus(); }
+  else showSetup(true);
+}
+
+// ---------- sign in ----------
+$('login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  say('login-msg', '');
+  const button = e.target.querySelector('button');
+  await busy(button, 'Signing in…', async () => {
+    try { session = await unlock(keyFile, $('login-user').value, $('login-pass').value); }
+    catch { session = null; return say('login-msg', 'That username or password is not right.'); }
+    $('login-pass').value = '';
+    await openEditor();
+  });
+});
+$('signout').addEventListener('click', () => {
+  if (isDirty() && !confirm('You have changes that are not saved. Sign out anyway?')) return;
+  session = null; editorOpen = false; saved = new Set(); draft = new Set();
+  show('login');
+});
+
+// ---------- first-time setup, and replacing the token ----------
+let firstTime = true;
+function showSetup(first) {
+  firstTime = first;
+  $('setup-title').textContent = first ? 'Set up owner sign-in' : 'Replace the access token';
+  $('setup-intro').textContent = first
+    ? 'This is done once. It needs an access token from the GitHub account that holds the website, so this page is allowed to save the calendar.'
+    : 'Make a new access token on GitHub and paste it below. Your username and password stay the same.';
+  document.querySelectorAll('[data-first-time]').forEach(el => el.hidden = !first);
+  $('setup-go').textContent = first ? 'Finish setup' : 'Save the new token';
+  $('setup-cancel').hidden = first || !editorOpen;
+  say('setup-msg', '');
+  show('setup');
+}
+$('replace-token').addEventListener('click', () => showSetup(false));
+$('setup-cancel').addEventListener('click', () => show('editor'));
+$('setup-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  say('setup-msg', '');
+  const token = $('setup-token').value.trim();
+  if (!token) return say('setup-msg', 'Paste the access token from GitHub.');
+  let next;
+  if (firstTime) {
+    const username = $('setup-user').value.trim(), password = $('setup-pass').value;
+    if (!username) return say('setup-msg', 'Choose a username.');
+    if (password.length < 12) return say('setup-msg', 'The password needs at least 12 characters.');
+    if (password !== $('setup-pass2').value) return say('setup-msg', 'The two passwords do not match.');
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    next = { token, salt, iterations: ITERATIONS, username: username.toLowerCase(), key: await makeKey(username, password, salt, ITERATIONS) };
+  } else {
+    next = { ...session, token };
+  }
+  await busy($('setup-go'), 'Saving…', async () => {
+    try {
+      const text = await lock(next.token, next.key, next.salt, next.iterations);
+      await writeFile(KEY_FILE, text, firstTime ? 'Set up owner sign-in' : 'Replace the calendar access token', next.token);
+      keyFile = JSON.parse(text);
+      session = next;
+      e.target.reset();
+      if (editorOpen) show('editor');   // keep any changes that were waiting to be saved
+      else await openEditor();
+    } catch (err) { say('setup-msg', explain(err)); }
+  });
+});
+
+// ---------- change password ----------
+$('pass-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const password = $('new-pass').value;
+  if (password.length < 12) return say('pass-msg', 'The password needs at least 12 characters.');
+  if (password !== $('new-pass2').value) return say('pass-msg', 'The two passwords do not match.');
+  await busy(e.target.querySelector('button'), 'Saving…', async () => {
+    try {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const key = await makeKey(session.username, password, salt, ITERATIONS);
+      const text = await lock(session.token, key, salt, ITERATIONS);
+      await writeFile(KEY_FILE, text, 'Change the owner password', session.token);
+      keyFile = JSON.parse(text);
+      session = { ...session, key, salt, iterations: ITERATIONS };
+      e.target.reset();
+      say('pass-msg', 'Password changed. Use the new one next time you sign in.', 'good');
+    } catch (err) { say('pass-msg', explain(err)); }
+  });
+});
+
+// ---------- the calendar ----------
+const DAY = 86400000;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const pad = n => String(n).padStart(2, '0');
+const stamp = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+const utc = day => Date.parse(day + 'T00:00:00Z');
+const fromUtc = t => new Date(t).toISOString().slice(0, 10);
+const now = new Date(), today = stamp(now.getFullYear(), now.getMonth(), now.getDate());
+const nice = day => new Date(utc(day)).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+let saved = new Set(), draft = new Set(), monthsShown = 12;
+const isDirty = () => saved.size !== draft.size || [...draft].some(d => !saved.has(d));
+
+// Nights that run together become one period: { from, to } where "to" is the departure day.
+function periods(set) {
+  const out = [];
+  for (const day of [...set].sort()) {
+    const last = out[out.length - 1];
+    if (last && utc(last.to) === utc(day)) last.to = fromUtc(utc(day) + DAY);
+    else out.push({ from: day, to: fromUtc(utc(day) + DAY) });
+  }
+  return out;
+}
+function nights(from, to) { const out = []; for (let t = utc(from); t < utc(to); t += DAY) out.push(fromUtc(t)); return out; }
+
+async function openEditor() {
+  show('loading');
+  try {
+    const file = await readFile(DATA_FILE, session.token);
+    const data = file ? JSON.parse(file.text) : { unavailable: [] };
+    saved = new Set((data.unavailable || []).flatMap(p => nights(p.from, p.to)));
+    draft = new Set(saved);
+  } catch (err) {
+    if (err instanceof GitHubError && err.status === 401) { showSetup(false); return say('setup-msg', 'GitHub no longer accepts the saved access token, most likely because it expired. Make a new one to carry on.'); }
+    session = null;
+    return trouble(err instanceof GitHubError ? explain(err) : 'The calendar file could not be read.');
+  }
+  $('range-from').min = $('range-to').min = today;
+  monthsShown = 12;
+  editorOpen = true;
+  render();
+  setState('No changes.');
+  show('editor');
+}
+
+function render() {
+  // Months
+  let html = '';
+  for (let i = 0; i < monthsShown; i++) {
+    const index = now.getFullYear() * 12 + now.getMonth() + i, y = Math.floor(index / 12), m = index % 12;
+    const blanks = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+    html += `<section class="month"><h3>${MONTHS[m]} ${y}</h3><div class="grid">`;
+    for (const d of ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']) html += `<span class="dow">${d}</span>`;
+    html += '<span></span>'.repeat(blanks);
+    for (let d = 1; d <= days; d++) {
+      const day = stamp(y, m, d), taken = draft.has(day), past = day < today;
+      html += `<button type="button" class="day${taken && !past ? ' taken' : ''}${day === today ? ' today' : ''}" data-day="${day}"${past ? ' disabled' : ''} aria-pressed="${taken}" aria-label="${MONTHS[m]} ${d}, ${taken ? 'booked' : 'available'}">${d}</button>`;
+    }
+    html += '</div></section>';
+  }
+  $('months').innerHTML = html;
+  $('more').hidden = monthsShown >= 36;
+
+  // List of periods that have not finished yet
+  const list = periods(draft).filter(p => p.to > today);
+  $('periods').innerHTML = list.length
+    ? list.map(p => { const n = (utc(p.to) - utc(p.from)) / DAY; return `<li><span>${nice(p.from)} &rarr; ${nice(p.to)}<small>${n} night${n === 1 ? '' : 's'}</small></span><button type="button" class="btn btn-plain btn-small" data-from="${p.from}" data-to="${p.to}">Make available</button></li>`; }).join('')
+    : '<li class="soft">Every day is marked available.</li>';
+
+  const dirty = isDirty();
+  $('save').disabled = $('undo').disabled = !dirty;
+  if (dirty) setState('You have changes that are not saved.', 'dirty');
+}
+function setState(text, kind = '') { const el = $('save-state'); el.textContent = text; el.className = 'state ' + kind; }
+function change(days, makeTaken) {
+  for (const d of days) makeTaken ? draft.add(d) : draft.delete(d);
+  render();
+  if (!isDirty()) setState('No changes.');
+}
+
+$('months').addEventListener('click', e => {
+  const b = e.target.closest('.day'); if (!b || b.disabled) return;
+  const day = b.dataset.day;
+  change([day], !draft.has(day));
+  const again = $('months').querySelector(`[data-day="${day}"]`); if (again) again.focus();
+});
+$('periods').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  change(nights(b.dataset.from, b.dataset.to), false);
+});
+$('more').addEventListener('click', () => { monthsShown += 6; render(); });
+$('range-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const from = $('range-from').value, to = $('range-to').value;
+  if (!from || !to) return say('range-msg', 'Choose both an arrival and a departure date.');
+  if (to <= from) return say('range-msg', 'The departure date needs to be after the arrival date.');
+  say('range-msg', '');
+  change(nights(from, to), e.submitter.dataset.make === 'taken');
+  e.target.reset();
+});
+$('undo').addEventListener('click', () => { draft = new Set(saved); render(); setState('Changes undone.'); });
+$('save').addEventListener('click', async () => {
+  await busy($('save'), 'Saving…', async () => {
+    try {
+      const text = JSON.stringify({ unavailable: periods(draft), updatedAt: new Date().toISOString() }, null, 2) + '\n';
+      await writeFile(DATA_FILE, text, 'Update the availability calendar', session.token);
+      saved = new Set(draft);
+      render();
+      setState('Saved. The website will show the change in a minute or two.', 'good');
+    } catch (err) {
+      if (err.status === 401) { showSetup(false); return say('setup-msg', 'GitHub no longer accepts the saved access token, most likely because it expired. Make a new one, then save again.'); }
+      setState(explain(err), 'dirty');
+    }
+  });
+  $('save').disabled = $('undo').disabled = !isDirty();
+});
+window.addEventListener('beforeunload', e => { if (session && isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+start();
+</script>
+</body>
+</html>
