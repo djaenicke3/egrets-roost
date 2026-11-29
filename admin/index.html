@@ -293,7 +293,9 @@ async function github(path, { method = 'GET', body, token } = {}) {
   catch { throw new GitHubError(0); }
   let data = null;
   try { data = await res.json(); } catch {}
-  return { status: res.status, ok: res.ok, data };
+  // GitHub answers 403 both for "not allowed" and for "too many requests"; tell the two apart.
+  const busy = res.status === 403 && (res.headers.get('x-ratelimit-remaining') === '0' || /rate limit/i.test((data && data.message) || ''));
+  return { status: busy ? 429 : res.status, ok: res.ok, data };
 }
 async function readFile(path, token) {
   const r = await github(`/contents/${path}?ref=${BRANCH}`, { token });
@@ -317,7 +319,7 @@ function explain(err) {
   if (s === 0) return 'Could not reach GitHub. Check the internet connection and try again.';
   if (s === 401) return 'GitHub did not accept the access token. It may have expired or been typed incorrectly.';
   if (s === 403 || s === 404) return 'The access token is not allowed to change the website. Check that it was made for the egrets-roost repository with Contents set to "Read and write".';
-  if (s === 429) return 'GitHub is asking us to slow down. Wait a few minutes and try again.';
+  if (s === 429) return 'GitHub is busy and asked us to wait. Your username and password were fine. Please try again in a few minutes.';
   return 'Something went wrong (' + (s || (err && err.message) || 'unknown') + '). Please try again.';
 }
 
