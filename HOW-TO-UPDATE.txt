@@ -97,4 +97,7 @@ admin/key.json, locked with the owner's password. Please don't edit or
 delete those two files by hand. If the page ever says the access token
 has expired, it explains how to make a new one.
 
-Each year: search for "2027" and change it to the new year.
+-------------------------------------------
+EACH YEAR
+-------------------------------------------
+Open index.html, search for "2027" and change it to the new year.
