@@ -51,6 +51,9 @@
   input:focus { outline: 2px solid var(--sea); outline-offset: 1px; border-color: var(--sea); }
   .field { margin-bottom: 20px; }
   .hint { font-size: .92rem; color: var(--ink-soft); margin: 6px 0 0; }
+  .hint.caps { color: var(--bad); font-weight: 600; font-size: 1rem; }
+  label.tick { display: flex; align-items: center; gap: 10px; font-weight: 400; margin: 12px 0 0; cursor: pointer; }
+  label.tick input { width: 22px; height: 22px; margin: 0; accent-color: var(--deep); }
   .card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 28px; }
   .msg { margin: 16px 0 0; padding: 12px 16px; border-radius: 6px; font-weight: 500; }
   .msg.bad { background: #fbeae6; color: var(--bad); }
@@ -126,7 +129,11 @@
     <p class="soft">Sign in to update the availability calendar.</p>
     <form class="card" id="login-form">
       <div class="field"><label for="login-user">Username</label><input type="text" id="login-user" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
-      <div class="field"><label for="login-pass">Password</label><input type="password" id="login-pass" autocomplete="current-password" required></div>
+      <div class="field">
+        <label for="login-pass">Password</label><input type="password" id="login-pass" autocomplete="current-password" required>
+        <label class="tick"><input type="checkbox" id="login-show"> Show the password as I type</label>
+        <p class="hint caps" id="login-caps" hidden>Caps Lock is on.</p>
+      </div>
       <button class="btn" type="submit">Sign in</button>
       <p class="msg bad" id="login-msg" hidden role="alert"></p>
     </form>
@@ -215,6 +222,16 @@
   </div>
 </div>
 
+<script>
+  // Plain old-style script on purpose, so it still runs in a browser too old for the rest of the page.
+  setTimeout(function () {
+    var waiting = document.getElementById('view-loading');
+    if (waiting && !waiting.hidden && !window.adminStarted) {
+      waiting.innerHTML = '<h1>This page could not start</h1><p>This web browser may be too old for the sign-in page. Please try an up-to-date version of Chrome, Safari, Edge or Firefox, or another computer or phone.</p>';
+    }
+  }, 6000);
+</script>
+<noscript><div class="wrap narrow"><p>The sign-in page needs JavaScript, which is switched off in this browser.</p></div></noscript>
 <script>
 // How this page works, in short:
 //  * The calendar is the file availability.json in the website's GitHub repository.
@@ -310,9 +327,10 @@ let editorOpen = false;  // true once the calendar has been loaded for this sign
 let keyFile = null;      // the locked token, as read from the website
 
 async function start() {
+  window.adminStarted = true;
   if (!window.isSecureContext || !crypto.subtle) {
     if (location.protocol === 'http:') { location.replace('https:' + location.href.slice(5)); return; }
-    return trouble('This page needs a secure (https) connection.');
+    return trouble('This web browser cannot open the sign-in page. Please use an up-to-date version of Chrome, Safari, Edge or Firefox.');
   }
   try {
     // Ask GitHub first, because it is always up to date; fall back to the copy on the website.
@@ -338,15 +356,25 @@ $('login-form').addEventListener('submit', async e => {
   say('login-msg', '');
   const button = e.target.querySelector('button');
   await busy(button, 'Signing in…', async () => {
-    try { session = await unlock(keyFile, $('login-user').value, $('login-pass').value); }
-    catch { session = null; return say('login-msg', 'That username or password is not right.'); }
+    const username = $('login-user').value, typed = $('login-pass').value;
+    session = null;
+    // Try the password exactly as typed, then without stray spaces before or after it (easy to pick up when copying).
+    for (const password of new Set([typed, typed.trim()])) {
+      try { session = await unlock(keyFile, username, password); break; } catch {}
+    }
+    if (!session) return say('login-msg', 'That username or password is not right. The password has to match exactly, including capital letters. Tick "Show the password as I type" to check it.');
     $('login-pass').value = '';
     await openEditor();
   });
 });
+$('login-show').addEventListener('change', e => { $('login-pass').type = e.target.checked ? 'text' : 'password'; });
+for (const type of ['keydown', 'keyup']) $('login-pass').addEventListener(type, e => {
+  if (e.getModifierState) $('login-caps').hidden = !e.getModifierState('CapsLock');
+});
 $('signout').addEventListener('click', () => {
   if (isDirty() && !confirm('You have changes that are not saved. Sign out anyway?')) return;
   session = null; editorOpen = false; saved = new Set(); draft = new Set();
+  $('login-show').checked = false; $('login-pass').type = 'password';
   show('login');
 });
 
