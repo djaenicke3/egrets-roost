@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Egret's Roost | Oceanfront Rental at Sunset Beach, NC</title>
-<meta name="description" content="The Egret's Roost: a 5 bedroom, 3 bath oceanfront home at Sunset Beach, North Carolina. Sleeps 14. Where family, friends and fun meet.">
+<title>Egrets Roost | Oceanfront Rental at Sunset Beach, NC</title>
+<meta name="description" content="Egrets Roost: a 5 bedroom, 3 bath oceanfront home at Sunset Beach, North Carolina. Sleeps 14. Where family, friends and fun meet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -52,6 +52,7 @@
   figure { margin: 0; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
   section { padding: 112px 0; scroll-margin-top: 76px; }
+  #video, #details { scroll-margin-top: 124px; }  /* these two have no top padding, so leave room under the top bar */
   .center { text-align: center; }
   .center h2::after { content: ""; display: block; width: 72px; height: 12px; margin: 22px auto 0; background: var(--squiggle) center / contain no-repeat; }
   .intro { max-width: 640px; margin: 0 auto 56px; color: var(--ink-soft); font-size: 1.1rem; }
@@ -101,7 +102,7 @@
   header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
   .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.65rem; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
   .brand .egret { width: 26px; height: 42px; stroke-width: 3; flex: none; }
-  nav.links { display: flex; gap: 32px; }
+  nav.links { display: flex; gap: 28px; }
   nav.links a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 1rem; padding: 4px 0; border-bottom: 1.5px solid transparent; }
   nav.links a:hover { border-color: var(--sand); }
   header.top .btn { padding: 11px 22px; font-size: .95rem; white-space: nowrap; }
@@ -181,6 +182,11 @@
     .trio .print { padding: 7px; }
     .trio .print:last-child { grid-column: span 2; }
   }
+
+  /* Video tour, framed like the prints */
+  .film { max-width: 940px; margin: 48px auto 0; }
+  .film iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--deep); }
+  @media (max-width: 640px) { .film { padding: 7px; margin-top: 36px; } }
 
   /* Guest book: each comment is a note card */
   .guestbook { background: var(--mist); }
@@ -304,9 +310,10 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><svg class="egret" aria-hidden="true"><use href="#egret"/></svg>The Egret's Roost</a>
+    <a class="brand" href="#top"><svg class="egret" aria-hidden="true"><use href="#egret"/></svg>Egrets Roost</a>
     <nav class="links">
       <a href="#gathering">The House</a>
+      <a href="#video">Video Tour</a>
       <a href="#guestbook">Guest Book</a>
       <a href="#details">Bedrooms</a>
       <a href="#included">What's Included</a>
@@ -319,17 +326,17 @@
 <section class="hero" id="top">
   <div class="hero-text">
     <span class="eyebrow">Sunset Beach, North Carolina</span>
-    <h1>The Egret's Roost</h1>
+    <h1>Egrets Roost</h1>
     <p class="lede">Your summer getaway, right on the oceanfront at Sunset Beach.</p>
     <div class="hero-actions">
       <a class="btn" href="#contact">Email for 2027 Availability</a>
-      <a class="text-link" href="#gathering">Take a look around</a>
+      <a class="text-link" href="#video">Watch the video tour</a>
     </div>
   </div>
   <div class="hero-media">
     <figure>
       <div class="print">
-        <img src="images/house-oceanside.jpg" alt="The Egret's Roost seen from the beach, with its two big ocean-facing decks">
+        <img src="images/house-oceanside.jpg" alt="Egrets Roost seen from the beach, with its two big ocean-facing decks">
         <!--
           To use a VIDEO here instead of the photo, delete the <img> line above and use this:
           <video src="images/house-video.mp4" poster="images/house-oceanside.jpg" autoplay muted loop playsinline></video>
@@ -365,6 +372,20 @@
       <figure class="print"><img src="images/ocean-view.jpg" alt="View over the dunes to the ocean" loading="lazy"></figure>
       <figure class="print"><img src="images/dining-table.jpg" alt="Drinks served at the dining table" loading="lazy"></figure>
       <figure class="print"><img src="images/house-street.jpg" alt="Front of the house from the street" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========== VIDEO TOUR ========== -->
+<section id="video" style="padding-top:0">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Video Tour</span>
+      <h2>See the House for Yourself</h2>
+    </div>
+    <div class="film print">
+      <!-- To change the video, replace SNMVWPgnywk below with the code from the new YouTube link (the letters after "v=" or after "youtu.be/"). -->
+      <iframe src="https://www.youtube-nocookie.com/embed/SNMVWPgnywk?rel=0" title="Video tour of Egrets Roost, Sunset Beach, North Carolina" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
   </div>
 </section>
@@ -530,7 +551,7 @@
 </section>
 
 <footer>
-  <div class="wrap"><svg class="egret" aria-hidden="true"><use href="#egret"/></svg>The Egret's Roost &middot; Sunset Beach, North Carolina</div>
+  <div class="wrap"><svg class="egret" aria-hidden="true"><use href="#egret"/></svg>Egrets Roost &middot; Sunset Beach, North Carolina</div>
 </footer>
 
 <!-- Enlarged photo viewer: click any photo to see it bigger -->

@@ -1,5 +1,5 @@
-THE EGRET'S ROOST WEBSITE: HOW TO UPDATE IT
-===========================================
+EGRETS ROOST WEBSITE: HOW TO UPDATE IT
+======================================
 
 The whole website is two things:
   index.html   the page (all the words)
@@ -41,6 +41,11 @@ ADDING A SUNSET PHOTO
 ADDING A VIDEO AT THE TOP
  Save the video as images/house-video.mp4, then in index.html follow the
  note just under the top photo (search for "VIDEO").
+
+CHANGING THE YOUTUBE VIDEO
+ Open index.html and search for "youtube". In that line, replace the
+ code SNMVWPgnywk with the code from the new video's link. The code is
+ the letters after "v=" (or after "youtu.be/") in the YouTube address.
 
 -------------------------------------------
 CHANGING WORDS
