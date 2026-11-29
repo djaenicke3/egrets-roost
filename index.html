@@ -257,21 +257,35 @@
     content: ""; position: absolute; left: 0; top: 19px; width: 22px; height: 22px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b9573d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13c2 1.5 3.5 3.2 5 5.5C11.5 13 15 9 20 5.5'/%3E%3C/svg%3E") center / contain no-repeat;
   }
-  .beach-card { background: var(--deep); color: #fff; padding: 44px 40px 30px; border-radius: 6px; transform: rotate(.6deg); }
+  .incl-grid h3 { margin: 64px 0 4px; }
+  .incl-grid .note-hand { margin: 0 0 22px; transform: rotate(-1deg); transform-origin: left; }
+  .beach-card h3 { margin-top: 0; }
+  .beach-card { position: sticky; top: 108px; background: var(--deep); color: #fff; padding: 44px 40px 30px; border-radius: 6px; transform: rotate(.6deg); }
   .beach-card h3 { color: #fff; }
   .beach-card h3::after { content: ""; display: block; width: 72px; height: 12px; margin-top: 18px; background: var(--squiggle) left center / contain no-repeat; }
   .beach-card p { color: rgba(255,255,255,.92); }
   .beach-card a { color: #fff; }
-  @media (max-width: 960px) { .incl-grid { grid-template-columns: 1fr; gap: 48px; } }
+  @media (max-width: 960px) { .incl-grid { grid-template-columns: 1fr; gap: 48px; } .beach-card { position: static; } }
   @media (max-width: 640px) { .checks { grid-template-columns: 1fr; } .beach-card { padding: 36px 28px 22px; } }
 
   /* Contact */
   .contact { background: var(--deep); color: #fff; text-align: center; padding-bottom: 120px; overflow: hidden; }
   .contact.wave-top::before { background: var(--linen); }
   .contact > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .14; }
-  .contact .wrap { position: relative; z-index: 2; }
+  .contact .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; gap: 72px; align-items: center; text-align: left; }
   .contact .eyebrow { color: #f3c9b3; }
-  .contact p { max-width: 520px; margin: 0 auto 40px; font-size: 1.1rem; color: rgba(255,255,255,.92); }
+  .contact-text p { max-width: 520px; margin: 0 0 40px; font-size: 1.1rem; color: rgba(255,255,255,.92); }
+  /* The calendar comes from availcalendar.com at a fixed small size, so it is enlarged here to be easy to read */
+  .calendar { --zoom: 1.6; background: #fff; color: var(--ink); padding: 26px 28px 20px; border-radius: 4px; text-align: center; box-shadow: 0 18px 40px -16px rgba(0,0,0,.45); }
+  .calendar h3 { font-size: 1.9rem; margin: 0 0 14px; }
+  .cal-frame { width: calc(212px * var(--zoom)); height: calc(251px * var(--zoom)); overflow: hidden; margin: 0 auto; }
+  .cal-frame iframe { display: block; border: 0; transform: scale(var(--zoom)); transform-origin: 0 0; }
+  .calendar p { margin: 10px 0 0; font-size: .95rem; color: var(--ink-soft); }
+  @media (max-width: 900px) {
+    .contact .wrap { grid-template-columns: 1fr; gap: 56px; text-align: center; justify-items: center; }
+    .contact-text p { margin-left: auto; margin-right: auto; }
+  }
+  @media (max-width: 420px) { .calendar { --zoom: 1.3; padding: 20px 16px 16px; } }
   .contact .email { display: block; margin-top: 28px; font-size: 1.1rem; color: #fff; word-break: break-word; }
   @media (max-width: 760px) { .contact { padding-bottom: 80px; } }
 
@@ -314,7 +328,7 @@
     <nav class="links">
       <a href="#gathering">The House</a>
       <a href="#video">Video Tour</a>
-      <a href="#guestbook">Guest Book</a>
+      <a href="#guestbook" hidden>Guest Book</a>
       <a href="#details">Bedrooms</a>
       <a href="#included">What's Included</a>
     </nav>
@@ -391,7 +405,9 @@
 </section>
 
 <!-- ========== 3. GUEST BOOK ========== -->
-<section class="guestbook wave-top wave-bottom" id="guestbook">
+<!-- The guest book is HIDDEN for now. To show it, delete the word "hidden" on the next line,
+     and delete it again in the menu near the top of this file (search for "#guestbook"). -->
+<section class="guestbook wave-top wave-bottom" id="guestbook" hidden>
   <div class="wrap">
     <div class="center">
       <span class="eyebrow">From Our Guest Book</span>
@@ -518,7 +534,8 @@
       <p class="intro">Just bring your swimsuit. We take care of the rest.</p>
     </div>
     <div class="incl-grid">
-      <ul class="checks">
+      <div>
+        <ul class="checks">
         <li>All linens, towels and washcloths</li>
         <li>3 bicycles</li>
         <li>House cleaning at the end of your stay</li>
@@ -528,7 +545,21 @@
         <li>Rocking chairs on the outside porches</li>
         <li>Boogie boards</li>
         <li>A beautiful house that should meet your needs for "Family, Friends and Fun"</li>
-      </ul>
+        </ul>
+        <h3>Amenities</h3>
+        <p class="note-hand">Never leave unless it's to go to the beach</p>
+        <ul class="checks">
+          <li>Beach access</li>
+          <li>Fully equipped kitchen</li>
+          <li>Speedy WiFi</li>
+          <li>Air conditioning</li>
+          <li>Outdoor shower</li>
+          <li>Outdoor grill</li>
+          <li>Washer and dryer</li>
+          <li>Dedicated workspace</li>
+          <li>Solar panels power the house</li>
+        </ul>
+      </div>
       <div class="beach-card">
         <h3>About Sunset Beach</h3>
         <p>Named one of the <a href="https://sunsetnc.com/sunset-beach-named-one-best-beaches-world-national-geographic/" target="_blank" rel="noopener">21 best beaches in the world</a> by National Geographic.</p>
@@ -542,11 +573,21 @@
 <section class="contact wave-top" id="contact">
   <img src="images/ocean-view.jpg" alt="" loading="lazy">
   <div class="wrap">
-    <span class="eyebrow">Now Booking 2027</span>
-    <h2>Email Today for Availability</h2>
-    <p>Tell us your dates and how many are in your group, and we'll get right back to you.</p>
-    <a class="btn btn-light" href="mailto:egretsroostsunsetbeachnc@gmail.com?subject=Booking%20Request">Send Us an Email</a>
-    <a class="email" href="mailto:egretsroostsunsetbeachnc@gmail.com?subject=Booking%20Request">egretsroostsunsetbeachnc@gmail.com</a>
+    <div class="contact-text">
+      <span class="eyebrow">Now Booking 2027</span>
+      <h2>Email Today for Availability</h2>
+      <p>Tell us your dates and how many are in your group, and we'll get right back to you.</p>
+      <a class="btn btn-light" href="mailto:egretsroostsunsetbeachnc@gmail.com?subject=Booking%20Request">Send Us an Email</a>
+      <a class="email" href="mailto:egretsroostsunsetbeachnc@gmail.com?subject=Booking%20Request">egretsroostsunsetbeachnc@gmail.com</a>
+    </div>
+    <!-- The availability calendar. It is kept up to date at availcalendar.com, not in this file. -->
+    <div class="calendar">
+      <h3>Availability</h3>
+      <div class="cal-frame">
+        <iframe src="https://www.availcalendar.com/print/25674?mode=5" width="212" height="251" scrolling="no" title="Egrets Roost availability calendar" loading="lazy"></iframe>
+      </div>
+      <p>Use the arrows to see other months.</p>
+    </div>
   </div>
 </section>
 

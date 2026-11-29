@@ -54,6 +54,11 @@ Open index.html in any plain text editor (TextEdit works: choose
 Format > Make Plain Text). Search for the words you want to change,
 type over them, save. Only change the words BETWEEN the <tags>.
 
+Guest book: this section is HIDDEN on the website until it has real
+comments in it. To show it, open index.html, search for "guestbook" and
+delete the word "hidden" in the two places it appears (once in the menu
+at the top, once at the start of the guest book section).
+
 Guest book comments: search for "Guest book comment goes here" and
 replace each one, plus the "Name, Year" line under it. To add another,
 copy a whole <figure class="note"> ... </figure> block and paste it below.
@@ -63,7 +68,11 @@ ocean side" under the top photo, "the best seats in the house" under the
 rocking chairs, and the ones above each heading) are ordinary words too.
 Search for them and type over them.
 
-"What's Included" list: each line is a <li> ... </li>. Copy a line to
-add one, delete a line to remove one.
+"What's Included" and "Amenities" lists: each line is a <li> ... </li>.
+Copy a line to add one, delete a line to remove one.
+
+Availability calendar: the calendar near the bottom comes from
+availcalendar.com. Update your bookings there, the same as before, and
+the website shows them automatically. Nothing to change in index.html.
 
 Each year: search for "2027" and change it to the new year.
