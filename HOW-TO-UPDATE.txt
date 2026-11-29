@@ -53,8 +53,8 @@ Guest book comments: search for "Guest book comment goes here" and
 replace each one, plus the "Name, Year" line under it. To add another,
 copy a whole <figure class="note"> ... </figure> block and paste it below.
 
-Handwritten notes: the small handwritten lines ("the view from the
-beach" under the top photo, "the best seats in the house" under the
+Handwritten notes: the small handwritten lines ("the house, from the
+ocean side" under the top photo, "the best seats in the house" under the
 rocking chairs, and the ones above each heading) are ordinary words too.
 Search for them and type over them.
 
