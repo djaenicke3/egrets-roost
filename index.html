@@ -246,14 +246,11 @@
   .feature-img { display: grid; gap: 16px; }
   .feature-img.pair { grid-template-columns: 1fr 1fr; }
   .feature-img .photo { aspect-ratio: 3 / 2; }
-  .feature-img.pair .photo { aspect-ratio: 4 / 5; }
-  .feature-img.pair .photo:last-child { transform: translateY(32px); }
-  .feature-img.pair { margin-bottom: 32px; }
+  .feature-img.pair .photo { aspect-ratio: 4 / 3; }
+  .feature-img.pair .photo.wide { grid-column: span 2; aspect-ratio: 3 / 2; }
   .feature p { color: var(--ink-soft); font-size: 1.1rem; max-width: 24em; }
   @media (max-width: 900px) {
     .feature, .feature:nth-child(even) { grid-template-columns: 1fr; gap: 28px; }
-    .feature-img.pair .photo:last-child { transform: translateY(20px); }
-    .feature-img.pair { margin-bottom: 20px; }
     .feature + .feature { margin-top: 64px; }
     .feature:nth-child(even) .feature-img { order: 0; }
   }
@@ -520,6 +517,7 @@
   <div class="wrap">
     <div class="feature">
       <div class="feature-img pair">
+        <div class="photo wide"><img src="images/ocean-view.jpg" alt="The view from the deck over the dunes and the boardwalk to the ocean" loading="lazy"></div>
         <!-- Swap in a sunset photo here: save it as images/sunset.jpg and change "deck-upper.jpg" to "sunset.jpg" -->
         <div class="photo"><img src="images/deck-upper.jpg" alt="Upper deck looking toward the ocean" loading="lazy"></div>
         <div class="photo"><img src="images/deck-lower.jpg" alt="Lower deck with rocking chairs" loading="lazy"></div>
